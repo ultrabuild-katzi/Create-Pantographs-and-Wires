@@ -10,8 +10,10 @@ import de.mrjulsen.paw.PantographsAndWires;
 import de.mrjulsen.paw.blockentity.CantileverBlockEntity;
 import de.mrjulsen.paw.blockentity.MultiblockWireConnectorBlockEntity;
 import de.mrjulsen.paw.blockentity.PantographBlockEntity;
+import de.mrjulsen.paw.blockentity.ScissorPantographBlockEntity;
 import de.mrjulsen.paw.blockentity.client.CantileverBlockRenderer;
 import de.mrjulsen.paw.blockentity.client.PantographBlockRenderer;
+import de.mrjulsen.paw.blockentity.client.ScissorPantographBlockRenderer;
 import de.mrjulsen.wires.block.WireConnectorBlockEntity;
 import net.minecraft.world.level.block.Block;
 
@@ -28,6 +30,14 @@ public class ModBlockEntities {
 			ModBlocks.PANTOGRAPH
 		)
 		.renderer(() -> PantographBlockRenderer::new)
+		.register();
+
+	public static final BlockEntityEntry<ScissorPantographBlockEntity> SCISSOR_PANTOGRAPH_BLOCK_ENTITY = PantographsAndWires.REGISTRATE
+		.blockEntity("scissor_pantograph_block_entity", ScissorPantographBlockEntity::new)
+		.validBlocks(
+			ModBlocks.SCISSOR_PANTOGRAPH
+		)
+		.renderer(() -> ScissorPantographBlockRenderer::new)
 		.register();
 
 	static {

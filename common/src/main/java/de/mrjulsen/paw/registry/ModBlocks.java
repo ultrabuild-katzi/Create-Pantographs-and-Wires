@@ -23,21 +23,7 @@ import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import de.mrjulsen.paw.PantographsAndWires;
-import de.mrjulsen.paw.block.CantileverBlock;
-import de.mrjulsen.paw.block.CantileverBracketBlock;
-import de.mrjulsen.paw.block.CantileverBracketPostConnectionBlock;
-import de.mrjulsen.paw.block.CantileverBracketVerticalBlock;
-import de.mrjulsen.paw.block.ConcretePillarBlock;
-import de.mrjulsen.paw.block.FlatLatticeMastBlock;
-import de.mrjulsen.paw.block.HBeamMastBlock;
-import de.mrjulsen.paw.block.InsulatorBlock;
-import de.mrjulsen.paw.block.LatticeMastBlock;
-import de.mrjulsen.paw.block.PantographBlock;
-import de.mrjulsen.paw.block.PowerLineBracketBlock;
-import de.mrjulsen.paw.block.RegistrationArmBlock;
-import de.mrjulsen.paw.block.TensioningDeviceBlock;
-import de.mrjulsen.paw.block.UInsulatorBlock;
-import de.mrjulsen.paw.block.VInsulatorBlock;
+import de.mrjulsen.paw.block.*;
 import de.mrjulsen.paw.block.abstractions.AbstractCantileverBlock;
 import de.mrjulsen.paw.block.abstractions.IWeatheringBlock;
 import de.mrjulsen.paw.block.abstractions.IWeatheringBlock.WeatherState;
@@ -109,6 +95,15 @@ public class ModBlocks {
 			.initialProperties(SharedProperties::softMetal)
 			.lang("Pantograph")
 			.blockstate((c, p) -> DataGen.simpleHorizontalBlock(c, p, "block/pantograph"))
+			.transform(TagGen.pickaxeOnly())
+			.onRegister(MovementBehaviour.movementBehaviour(new PantographMovementBehaviour()))
+			.onRegister(MovingInteractionBehaviour.interactionBehaviour(new PantographInteractionBehaviour()))
+			.register();
+
+	public static final BlockEntry<ScissorPantographBlock> SCISSOR_PANTOGRAPH = PantographsAndWires.REGISTRATE.block("scissor_pantograph", ScissorPantographBlock::new)
+			.initialProperties(SharedProperties::softMetal)
+			.lang("Pantograph")
+			.blockstate((c, p) -> DataGen.simpleHorizontalBlock(c, p, "block/scissor_pantograph"))
 			.transform(TagGen.pickaxeOnly())
 			.onRegister(MovementBehaviour.movementBehaviour(new PantographMovementBehaviour()))
 			.onRegister(MovingInteractionBehaviour.interactionBehaviour(new PantographInteractionBehaviour()))
