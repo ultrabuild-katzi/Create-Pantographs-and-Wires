@@ -31,6 +31,13 @@ public class ModItems {
             .tab(ModCreativeModeTab.MAIN_TAB.getKey())
             .register();
 
+    public static final ItemEntry<PantographItem> SCISSOR_PANTOGRAPH = PantographsAndWires.REGISTRATE.item("scissor_pantograph", p -> PantographItem.create(ModBlocks.SCISSOR_PANTOGRAPH.get(), p, false))
+            .properties(p -> p)
+            .model((c, p) -> DataGen.existingItemModel(c, p, "item/scissor_pantograph"))
+            .lang("Scissor Pantograph")
+            .tab(ModCreativeModeTab.MAIN_TAB.getKey())
+            .register();
+
     public static final ItemEntry<FuelItem> COAL_COKE = PantographsAndWires.REGISTRATE.item("coal_coke", FuelItem::new)
             .tab(ModCreativeModeTab.MAIN_TAB.getKey())
             .lang("Coal Coke")
