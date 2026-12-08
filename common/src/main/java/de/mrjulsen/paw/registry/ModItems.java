@@ -8,6 +8,7 @@ import de.mrjulsen.paw.PantographsAndWires;
 import de.mrjulsen.paw.datagen.DataGen;
 import de.mrjulsen.paw.item.FuelItem;
 import de.mrjulsen.paw.item.PantographItem;
+import de.mrjulsen.paw.item.ScissorPantographItem;
 import de.mrjulsen.wires.item.MultiWireItem;
 import dev.architectury.platform.Platform;
 import net.minecraft.core.registries.Registries;
@@ -31,7 +32,7 @@ public class ModItems {
             .tab(ModCreativeModeTab.MAIN_TAB.getKey())
             .register();
 
-    public static final ItemEntry<PantographItem> SCISSOR_PANTOGRAPH = PantographsAndWires.REGISTRATE.item("scissor_pantograph", p -> PantographItem.create(ModBlocks.SCISSOR_PANTOGRAPH.get(), p, false))
+    public static final ItemEntry<ScissorPantographItem> SCISSOR_PANTOGRAPH = PantographsAndWires.REGISTRATE.item("scissor_pantograph", p -> ScissorPantographItem.create(ModBlocks.SCISSOR_PANTOGRAPH.get(), p, false))
             .properties(p -> p)
             .model((c, p) -> DataGen.existingItemModel(c, p, "item/scissor_pantograph"))
             .lang("Scissor Pantograph")
