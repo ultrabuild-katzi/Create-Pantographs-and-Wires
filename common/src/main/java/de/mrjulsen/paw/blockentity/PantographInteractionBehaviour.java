@@ -16,7 +16,7 @@ public class PantographInteractionBehaviour extends MovingInteractionBehaviour {
 
     @Override
     public boolean handlePlayerInteraction(Player player, InteractionHand activeHand, BlockPos localPos, AbstractContraptionEntity contraptionEntity) {
-        Contraption contraption = contraptionEntity.getContraption();        
+        Contraption contraption = contraptionEntity.getContraption();
         MutablePair<StructureBlockInfo, MovementContext> actor = contraptionEntity.getContraption().getActorAt(localPos);
         if (actor == null || actor.right == null)
             return false;
