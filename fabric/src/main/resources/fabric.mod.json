@@ -41,8 +41,8 @@
     "create": "*",
     "fabric-api": "*"
   },
-  "breaks": {
-    "trainsounds": "<=1.2.0"
+  "recommends": {
+    "trainsounds": ">=1.2.2"
   },
   "custom": {
     "modmenu": {
